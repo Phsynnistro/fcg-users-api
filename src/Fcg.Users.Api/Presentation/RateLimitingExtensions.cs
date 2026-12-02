@@ -13,7 +13,7 @@ public sealed class AuthenticationRateLimitOptions
 /// <summary>
 /// Limita tentativas de login e de cadastro por IP (janela fixa): mitiga força bruta e credential stuffing
 /// (Aula 07 — Segurança). Excedeu → 429 Too Many Requests, em Problem Details.
-/// Atenção: atrás de proxy/gateway o IP visto é o do proxy — em produção, configure ForwardedHeaders.
+/// Atrás do API Gateway, o IP real do cliente vem do X-Forwarded-For (GatewayForwardedHeadersExtensions).
 /// </summary>
 public static class RateLimitingExtensions
 {
