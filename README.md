@@ -65,6 +65,7 @@ Configuração .NET via variáveis de ambiente: `__` (dois underscores) equivale
 | `Seed__AdminPassword` | `••••` | **Secret** | Senha do administrador inicial. |
 | `RateLimiting__Authentication__PermitLimit` | `20` | ConfigMap | Tentativas de login/cadastro por IP por janela. |
 | `RateLimiting__Authentication__WindowSeconds` | `60` | ConfigMap | Tamanho da janela (s). |
+| `ForwardedHeaders__KnownNetworks__0` | `10.0.0.0/8` | ConfigMap | Rede (CIDR) dos proxies confiáveis, ou seja, do API Gateway. Só deles o `X-Forwarded-For` é aceito, e o rate limiting passa a contar pelo IP real do cliente. Vazio = confia só em loopback. |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://jaeger:4317` | ConfigMap | Coletor OTLP (Jaeger). Ausente ⇒ tracing não é exportado. |
 
 Valores sensíveis (**Secret**) nunca entram no `appsettings.json`. O `appsettings.Development.json` contém valores

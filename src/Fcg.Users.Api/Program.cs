@@ -9,12 +9,15 @@ var builder = WebApplication.CreateBuilder(args);
 // Composition root: cada camada registra as próprias dependências.
 builder.Services
     .AddApiDefaults()
+    .AddGatewayForwardedHeaders(builder.Configuration)
     .AddAuthenticationRateLimiting(builder.Configuration)
     .AddApplication()
     .AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
+// PRIMEIRO middleware: tudo o que vem depois (rate limiting, logs) precisa enxergar o IP real do cliente.
+app.UseForwardedHeaders();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseRateLimiter();
