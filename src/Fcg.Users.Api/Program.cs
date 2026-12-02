@@ -1,5 +1,6 @@
 using Fcg.Users.Api.Application;
 using Fcg.Users.Api.Infrastructure;
+using Fcg.Users.Api.Infrastructure.Observability;
 using Fcg.Users.Api.Infrastructure.Persistence;
 using Fcg.Users.Api.Presentation;
 using Fcg.Users.Api.Presentation.Endpoints;
@@ -23,6 +24,7 @@ app.UseAuthorization();
 
 app.MapApiDocs("FCG • Users API");
 app.MapHealthEndpoints();
+app.MapMetricsEndpoint();     // Fase 3: GET /metrics (formato Prometheus), raspado pelo Prometheus
 app.MapWellKnownEndpoints();
 app.MapAuthEndpoints();
 app.MapUserEndpoints();
